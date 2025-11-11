@@ -1,0 +1,164 @@
+/* 🌸 RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* 🌈 BODY */
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #a18cd1, #fbc2eb);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ✨ BACKGROUND BLOBS */
+.bg-blobs::before,
+.bg-blobs::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.6;
+  animation: float 8s infinite ease-in-out alternate;
+}
+
+.bg-blobs::before {
+  width: 400px;
+  height: 400px;
+  background: #ff9a9e;
+  top: 10%;
+  left: 20%;
+}
+
+.bg-blobs::after {
+  width: 350px;
+  height: 350px;
+  background: #a1c4fd;
+  bottom: 10%;
+  right: 15%;
+  animation-delay: 3s;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-40px) scale(1.1); }
+}
+
+/* ✨ CONTAINER */
+.container {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 25px;
+  padding: 50px 70px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 0 25px rgb(247, 246, 246),
+              inset 0 0 15px rgba(255, 255, 255, 0.1);
+  animation: fadeIn 1.2s ease-in-out;
+  position: relative;
+  z-index: 2;
+}
+
+/* 🧁 TITLE */
+.container h1:first-child {
+  font-size: 2.5rem;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  color: #6b6969;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 1);
+}
+
+/* 🔢 COUNTER */
+#counter {
+  font-size: 5rem;
+  margin: 25px 0;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255,255,255,0.8),
+               0 0 40px #fbc2eb;
+  animation: pulse 1.5s infinite alternate ease-in-out;
+}
+
+/* 💫 BUTTONS */
+button {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 12px 28px;
+  margin: 10px;
+  border-radius: 50px;
+  color: #131313;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: 0.4s;
+  z-index: 0;
+  border-radius: 50px;
+}
+
+button:hover::before {
+  left: 0;
+}
+
+#increment {
+  background: linear-gradient(135deg, #43e97b, #38f9d7);
+  box-shadow: 0 0 20px rgba(56, 249, 215, 0.6);
+}
+
+#decrement {
+  background: linear-gradient(135deg, #fa709a, #fee140);
+  box-shadow: 0 0 20px rgba(250, 112, 154, 0.6);
+}
+
+/* ⚡ ANIMATIONS */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 600px) {
+  .container {
+    width: 90%;
+    padding: 30px 20px;
+  }
+
+  #counter {
+    font-size: 3.5rem;
+  }
+
+  button {
+    width: 100%;
+    margin-top: 10px;
+  }
+}
